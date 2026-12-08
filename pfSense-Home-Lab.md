@@ -46,4 +46,4 @@
 ### Next Steps
 
 - Deploy Snort as an IDS.
-- Generate attack traffic with Kali to test detection rules.
+- Generate attack traffic to test detection rules.
