@@ -36,7 +36,7 @@
 - I reran the scan and the rule fired.
 - The alerts showed one source port hitting many different destination ports within the same second.
 - The rule alerted on every packet past the threshold.
-- I then changed ```detection_filter``` to ```threshold``` with type both so it alerts once per five second window.
+- I then changed ```detection_filter``` to ```threshold``` with ```type both``` so it alerts once per five second window.
 
 ```alert tcp any any -> $HOME_NET any (msg:"Possible TCP SYN scan"; flags:S; threshold: type both, track by_src, count 20, seconds 5; sid:1000002; rev:2;)```
 
