@@ -13,16 +13,16 @@
 - Enabled snort_attack-responses.rules, snort_backdoor.rules, snort_bad-traffic.rules, snort_ddos.rules, snort_dos.rules.
 - I ran two Nmap scans against pfSense's Trusted interface.
 
-'''sudo nmap -sS 192.168.10.1'''
+```sudo nmap -sS 192.168.10.1```
 
 - Snort did not log any alert for this scan.
 - The default rule categories I enabled do not detect SYN scanning.
 
-'''sudo nmap -A -T4 192.168.10.1'''
+```sudo nmap -A -T4 192.168.10.1```
 
 - Snort logged one alert:
 
-'''GID:SID 119:31 (http_inspect) UNKNOWN METHOD'''
+```GID:SID 119:31 (http_inspect) UNKNOWN METHOD```
 
 - The alert was TCP from 192.168.10.100 to 192.168.10.1 on port 80, priority 3.
 - The HTTP inspector flagged a non-standard HTTP method.
@@ -30,7 +30,7 @@
 - The default categories I enabled do not detect SYN scans.
 - I wrote a custom rule to detect SYN scans by connection rate.
 
-'''alert tcp any any -> $HOME_NET any (msg:"Possible TCP SYN scan"; flags:S; detection_filter: track by_src, count 20, seconds 5; sid:1000002; rev:1;)'''
+```alert tcp any any -> $HOME_NET any (msg:"Possible TCP SYN scan"; flags:S; detection_filter: track by_src, count 20, seconds 5; sid:1000002; rev:1;)```
 
 - The rule alerts when one source sends twenty SYN packets within five seconds.
 - I reran the scan and the rule fired.
