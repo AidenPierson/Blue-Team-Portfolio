@@ -10,7 +10,7 @@
 - Added Snort to the TRUSTED interface.
 - Enabled Send Alerts to System Log and Packet Captures.
 - Left Block Offenders disabled so Snort only detects and logs while I test.
-- Enabled '''snort_attack-responses.rules''', '''snort_backdoor.rules''', '''snort_bad-traffic.rules''', '''snort_ddos.rules''', '''snort_dos.rules'''.
+- Enabled snort_attack-responses.rules, snort_backdoor.rules, snort_bad-traffic.rules, snort_ddos.rules, snort_dos.rules.
 - I ran two Nmap scans against pfSense's Trusted interface.
 
 '''sudo nmap -sS 192.168.10.1'''
@@ -20,7 +20,10 @@
 
 '''sudo nmap -A -T4 192.168.10.1'''
 
-- Snort logged one alert: GID:SID 119:31 '''(http_inspect) UNKNOWN METHOD'''.
+- Snort logged one alert:
+
+'''GID:SID 119:31 (http_inspect) UNKNOWN METHOD'''
+
 - The alert was TCP from 192.168.10.100 to 192.168.10.1 on port 80, priority 3.
 - The HTTP inspector flagged a non-standard HTTP method.
 - This alert came from HTTP inspection, not from scan detection, so neither scan was detected as a scan.
