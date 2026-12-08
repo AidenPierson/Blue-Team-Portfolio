@@ -5,4 +5,5 @@ I am a cybersecurity student building practical skills in threat detection, log 
 ## Projects
 
 [pfSense Home Lab](./pfSense-Home-Lab.md)
+
 [Snort Deployment](./Snort-Deployment.md)
