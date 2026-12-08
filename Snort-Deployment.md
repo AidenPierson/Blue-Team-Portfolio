@@ -36,3 +36,21 @@
 - I reran the scan and the rule fired.
 - The alerts showed one source port hitting many different destination ports within the same second.
 - The rule alerted on every packet past the threshold.
+- I then changed ```detection_filter``` to ```threshold``` with type both so it alerts once per five second window.
+
+```alert tcp any any -> $HOME_NET any (msg:"Possible TCP SYN scan"; flags:S; threshold: type both, track by_src, count 20, seconds 5; sid:1000002; rev:2;)```
+
+- I cleared the old alerts and reran the same scan.
+- The scan produced two alerts instead of dozens.
+
+### Limitations
+
+- A slow scan would stay under the threshold.
+- The rule only covers TCP, so UDP and ICMP scans are not detected.
+- Snort only monitors the Trusted interface.
+
+### Next Steps
+
+- Generate attack traffic from Kali.
+- Add Snort to the IoT and Guest interfaces.
+- Write more custom rules.
